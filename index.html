@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Security &amp; Mobile Web Accessibility Guide | Claire Bennett</title>
+  <meta name="description" content="Practical Australian guide to browser session hygiene, HTTP security headers (CSP, HSTS), cookie flags, and accessible mobile web interfaces.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://claireb-apps62.onrender.com/">
+  <meta name="author" content="Claire Bennett">
+  <style>
+    :root {
+      --mist: #f2f5f7;
+      --white: #ffffff;
+      --steel: #1d4e6b;
+      --emerald: #1b7a5c;
+      --ink: #17222b;
+      --muted: #4b5c69;
+      --border: #cbd6df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--mist);
+      color: var(--ink);
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.68;
+    }
+    header.sec-bar {
+      background: var(--white);
+      border-bottom: 3px solid var(--steel);
+      padding: 1.15rem 1.25rem;
+    }
+    .sec-bar-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .sec-brand {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--steel);
+    }
+    .sec-loc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .sec-layout {
+      max-width: 1020px;
+      margin: 1.8rem auto 2.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.35fr) minmax(220px, 1fr);
+      gap: 1.6rem;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .sec-layout { grid-template-columns: 1fr; }
+    }
+    main.guide-column {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.85rem 2rem;
+    }
+    h1, h2 {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--steel);
+    }
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: 1.75rem;
+      line-height: 1.24;
+    }
+    h2 {
+      margin: 1.85rem 0 0.65rem;
+      font-size: 1.2rem;
+    }
+    .header-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.9rem 0 1.2rem;
+    }
+    .chip-tag {
+      font-family: Consolas, "Liberation Mono", monospace;
+      font-size: 0.8rem;
+      background: #e9f4f0;
+      color: var(--emerald);
+      border: 1px solid #b8dfd1;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+    }
+    table.hygiene-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0 1.4rem;
+      font-size: 0.86rem;
+    }
+    table.hygiene-grid th,
+    table.hygiene-grid td {
+      border: 1px solid var(--border);
+      padding: 0.58rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.hygiene-grid th {
+      background: #edf3f7;
+      color: var(--steel);
+    }
+    aside.reference-rail {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      padding: 1.25rem;
+      font-size: 0.85rem;
+    }
+    aside.reference-rail h2 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--emerald);
+    }
+    aside.reference-rail ul {
+      padding-left: 1.05rem;
+      margin: 0.6rem 0 1.1rem;
+      color: var(--muted);
+    }
+    aside.reference-rail li {
+      margin-bottom: 0.45rem;
+    }
+    .author-panel {
+      margin-top: 1.8rem;
+      padding: 1rem 1.15rem;
+      background: #f5f9fb;
+      border-left: 4px solid var(--emerald);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer.guide-tail {
+      max-width: 1020px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.25rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    a { color: var(--steel); font-weight: 700; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Browser Session Hygiene, Security Headers, and Mobile Web Accessibility in Australia",
+    "description": "Independent guide covering browser security controls, HTTP response headers, cookie protection flags, and accessible mobile session design for Australian users.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "author": {
+      "@type": "Person",
+      "name": "Claire Bennett",
+      "jobTitle": "Consumer Fintech and Interactive Web UX Analyst",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="sec-bar">
+    <div class="sec-bar-wrap">
+      <div class="sec-brand">Australian Web Hygiene &amp; Accessibility Notes</div>
+      <div class="sec-loc">Melbourne, VIC | Updated 2026-12-06</div>
+    </div>
+  </header>
+
+  <div class="sec-layout">
+    <main class="guide-column">
+      <h1>Browser Session Hygiene, Security Headers, and Mobile Web Accessibility in Australia</h1>
+      <p>Modern mobile browsers serve as the primary gateway to online banking, government services, and interactive entertainment. Delivering a trustworthy web session requires pairing browser-level security controls with clean, accessible mobile ergonomics so users never feel forced to bypass safeguards out of frustration.</p>
+
+      <h2>1. Essential HTTP Security Headers and Session Controls</h2>
+      <p>Australian web application guidance published by the <a href="https://www.cyber.gov.au/" rel="noopener noreferrer">Australian Cyber Security Centre (ACSC)</a> alongside technical specifications on <a href="https://developer.mozilla.org/" rel="noopener noreferrer">MDN Web Docs</a> highlights defensive HTTP headers that protect everyday users from script injection, downgrade attacks, and clickjacking.</p>
+
+      <div class="header-chips">
+        <span class="chip-tag">Content-Security-Policy</span>
+        <span class="chip-tag">Strict-Transport-Security</span>
+        <span class="chip-tag">SameSite=Lax</span>
+        <span class="chip-tag">HttpOnly; Secure</span>
+      </div>
+
+      <p>Equally important is sensible session timeout behaviour. Idle expiry windows protect shared devices, yet abrupt logouts without warning or unsaved-form recovery push users toward weak password habits. Clear countdown prompts and reliable password-manager autofill support both security and usability. On mobile browsers, keeping two-factor authentication flows resilient when a user switches briefly to an authenticator app or SMS inbox avoids broken sign-in loops and reduces repeated credential entry.</p>
+
+      <h2>2. Security and Mobile Accessibility Checklist</h2>
+      <p>Combining performance guidance from <a href="https://web.dev/vitals/" rel="noopener noreferrer">Web.dev Core Web Vitals</a> with <a href="https://www.w3.org/WAI/" rel="noopener noreferrer">W3C WAI</a> accessibility criteria helps teams verify that defensive controls remain effortless on small screens. Accessible error states, clear focus outlines, and non-blocking security alerts ensure assistive-technology users and one-handed mobile visitors receive the same protection without extra friction.</p>
+
+      <table class="hygiene-grid">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Recommended Control</th>
+            <th>Mobile User Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transport</td>
+            <td>Enforce HTTPS with HSTS</td>
+            <td>Prevents plain-text interception on public Wi-Fi</td>
+          </tr>
+          <tr>
+            <td>Cookies</td>
+            <td>Set HttpOnly, Secure, and SameSite flags</td>
+            <td>Limits session theft without breaking login continuity</td>
+          </tr>
+          <tr>
+            <td>Touch &amp; Zoom</td>
+            <td>Preserve pinch-to-zoom and 44px tap targets</td>
+            <td>Reduces authentication errors on compact handsets</td>
+          </tr>
+          <tr>
+            <td>Contrast</td>
+            <td>Maintain readable colour contrast on alerts</td>
+            <td>Keeps security warnings visible in outdoor glare</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <section class="author-panel">
+        <strong>About Claire Bennett:</strong> Claire Bennett is an independent consumer fintech, digital payouts, and interactive web UX analyst in Melbourne, Australia. Her work focuses on browser security hygiene, accessible mobile forms, and transparent consumer interfaces.
+      </section>
+    </main>
+
+    <aside class="reference-rail">
+      <h2>Public Standards Referenced</h2>
+      <ul>
+        <li><a href="https://www.cyber.gov.au/" rel="noopener noreferrer">ACSC (cyber.gov.au)</a>: Australian browser hardening and web application guidance.</li>
+        <li><a href="https://developer.mozilla.org/" rel="noopener noreferrer">MDN Web Docs</a>: HTTP headers and cookie security reference.</li>
+        <li><a href="https://www.w3.org/WAI/" rel="noopener noreferrer">W3C WAI</a>: Mobile web accessibility and contrast standards.</li>
+        <li><a href="https://web.dev/vitals/" rel="noopener noreferrer">Web.dev Vitals</a>: Responsiveness and layout stability metrics.</li>
+      </ul>
+      <h2>Quick Takeaway</h2>
+      <p style="margin:0;color:#4b5c69;">Strong browser hygiene works best when security headers operate silently and authentication prompts stay clear, fast, and keyboard-friendly.</p>
+    </aside>
+  </div>
+
+  <footer class="guide-tail">
+    Independent technical note authored by Claire Bennett in Melbourne, Australia.
+  </footer>
+</body>
+</html>
