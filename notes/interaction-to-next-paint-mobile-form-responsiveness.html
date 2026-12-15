@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaction to Next Paint (INP) and Responsive Mobile Forms on Mid-Range Handsets | Claire Bennett</title>
+  <meta name="description" content="Practical Australian web performance note explaining how reducing main-thread script work improves Interaction to Next Paint (INP) on mobile account and checkout forms.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Claire Bennett">
+  <link rel="canonical" href="https://claireb-apps62.onrender.com/notes/interaction-to-next-paint-mobile-form-responsiveness.html">
+  <style>
+    :root { --mist: #f2f5f7; --white: #ffffff; --steel: #1d4e6b; --emerald: #1b7a5c; --ink: #17222b; --muted: #4b5c69; --border: #cbd6df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--mist); color: var(--ink); font-family: Verdana, Geneva, sans-serif; font-size: 14.5px; line-height: 1.68; }
+    header.sec-bar { background: var(--white); border-bottom: 3px solid var(--steel); padding: 1.15rem 1.25rem; }
+    .sec-bar-wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .sec-brand { font-family: "Segoe UI", Tahoma, sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--steel); text-decoration: none; }
+    .back-link { font-size: 0.84rem; color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .sec-layout { max-width: 1020px; margin: 1.8rem auto 2.5rem; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(220px, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 800px) { .sec-layout { grid-template-columns: 1fr; } }
+    main.guide-column { background: var(--white); border: 1px solid var(--border); padding: 1.85rem 2rem; }
+    h1, h2 { font-family: "Segoe UI", Tahoma, sans-serif; color: var(--steel); }
+    h1 { margin: 0 0 0.85rem; font-size: 1.75rem; line-height: 1.24; }
+    h2 { margin: 1.85rem 0 0.65rem; font-size: 1.2rem; }
+    table.hygiene-grid { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.4rem; font-size: 0.86rem; }
+    table.hygiene-grid th, table.hygiene-grid td { border: 1px solid var(--border); padding: 0.58rem 0.65rem; text-align: left; vertical-align: top; }
+    table.hygiene-grid th { background: #edf3f7; color: var(--steel); }
+    aside.reference-rail { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--emerald); padding: 1.25rem; font-size: 0.85rem; }
+    aside.reference-rail h2 { margin-top: 0; font-size: 1rem; color: var(--emerald); }
+    aside.reference-rail ul { padding-left: 1.05rem; margin: 0.6rem 0 1.1rem; color: var(--muted); }
+    aside.reference-rail li { margin-bottom: 0.45rem; }
+    .author-panel { margin-top: 1.8rem; padding: 1rem 1.15rem; background: #f5f9fb; border-left: 4px solid var(--emerald); font-size: 0.86rem; color: var(--muted); }
+    footer.guide-tail { max-width: 1020px; margin: 0 auto 2.5rem; padding: 0 1.25rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+    a { color: var(--steel); font-weight: 700; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Interaction to Next Paint (INP) and Responsive Mobile Forms on Mid-Range Handsets",
+    "description": "Practical Australian web performance note explaining how reducing main-thread script work improves Interaction to Next Paint (INP) on mobile account and checkout forms.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "author": {
+      "@type": "Person",
+      "name": "Claire Bennett",
+      "jobTitle": "Consumer Fintech and Interactive Web UX Analyst",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="sec-bar">
+    <div class="sec-bar-wrap">
+      <a class="sec-brand" href="/">Australian Web Hygiene &amp; Accessibility Notes</a>
+      <a class="back-link" href="/">Back to home guide</a>
+    </div>
+  </header>
+  <div class="sec-layout">
+    <main class="guide-column">
+      <h1>Interaction to Next Paint (INP) and Responsive Mobile Forms on Mid-Range Handsets</h1>
+      <p>Product teams in Melbourne and Sydney commonly test new web forms on flagship laptops over fibre broadband, where heavy JavaScript bundles feel effortless. Yet a large share of Australian consumers complete utility sign-ups, bank transfers, and account updates on two-year-old mid-range Android handsets. On those devices, tapping a checkbox or opening a dropdown can stall for half a second, tempting users to tap twice and trigger duplicate submissions.</p>
+      <h2>1. Understanding Interaction to Next Paint in Plain Terms</h2>
+      <p>Core Web Vitals documentation on <a href="https://web.dev/" rel="noopener noreferrer">web.dev</a> defines Interaction to Next Paint (INP) as the latency from a user tap, click, or keypress until the browser paints the next visible frame. Keeping INP at or below 200 milliseconds across typical mobile interactions makes an interface feel calm and dependable, whereas delays above 500 milliseconds feel broken.</p>
+      <p>Most high-INP form regressions stem from three preventable patterns: running expensive synchronous validation on every keystroke, hydrating hundreds of off-screen DOM nodes inside a single long task, or attaching third-party analytics listeners directly onto submit buttons.</p>
+      <h2>2. Practical Fixes That Improve Speed and Accessibility Together</h2>
+      <p>Native HTML input semantics documented on <a href="https://developer.mozilla.org/" rel="noopener noreferrer">MDN Web Docs</a> combined with keyboard and focus criteria from the <a href="https://www.w3.org/WAI/" rel="noopener noreferrer">W3C Web Accessibility Initiative</a> cut script overhead while improving assistive-technology reliability:</p>
+      <table class="hygiene-grid">
+        <thead>
+          <tr>
+            <th>Common Bottleneck</th>
+            <th>Lightweight Alternative</th>
+            <th>Observed Mobile Benefit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Custom JS select widgets</td>
+            <td>Native HTML select and inputmode attributes</td>
+            <td>Instant OS picker rendering and proper numeric keypad</td>
+          </tr>
+          <tr>
+            <td>Per-keystroke heavy regex parsing</td>
+            <td>Validate gently on blur and submit</td>
+            <td>Smooth typing without dropped characters on older CPUs</td>
+          </tr>
+          <tr>
+            <td>Monolithic client-side re-renders</td>
+            <td>Split non-urgent tasks and yield to main thread</td>
+            <td>Immediate visual button feedback before background work finishes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Testing critical consumer screens under 4x CPU throttling before release exposes sluggish tap handlers early. Fast visual acknowledgement reassures mobile visitors that their action registered cleanly on the first tap.</p>
+      <p>Equally valuable is keeping validation errors persistent and clearly anchored next to the relevant field instead of clearing typed values when a submission fails. When an Australian user enters a BSB, postcode, or account reference on a crowded train, preserving their input while updating focus smoothly saves time and prevents avoidable drop-off across mobile browsers.</p>
+      <section class="author-panel">
+        <strong>About Claire Bennett:</strong> Independent Melbourne analyst covering mobile web performance, browser hygiene, and consumer fintech UX. See the companion HTTP security headers guide on the <a href="/">home page</a>.
+      </section>
+    </main>
+    <aside class="reference-rail">
+      <h2>Key Thresholds</h2>
+      <ul>
+        <li>Good INP: at or below 200 ms.</li>
+        <li>Needs work: between 200 ms and 500 ms.</li>
+        <li>Test on throttled mid-range mobile CPU profiles.</li>
+      </ul>
+      <h2>Further Reading</h2>
+      <p style="margin:0;color:#4b5c69;">Pair fast tap feedback with clear inline error states so users never guess whether a submission succeeded.</p>
+    </aside>
+  </div>
+  <footer class="guide-tail">
+    <span>Claire Bennett | Melbourne, Australia</span>
+    <span><a href="/">Home</a> | 2026-12-15</span>
+  </footer>
+</body>
+</html>
