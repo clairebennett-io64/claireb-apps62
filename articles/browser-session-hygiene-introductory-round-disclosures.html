@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Session Hygiene and Transparent Introductory Round Disclosures | Claire Bennett</title>
+  <meta name="description" content="Melbourne web UX and browser hygiene review covering secure session cookies, clean state persistence, and accessible introductory game-round disclosures.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Claire Bennett">
+  <link rel="canonical" href="https://claireb-apps62.onrender.com/articles/browser-session-hygiene-introductory-round-disclosures.html">
+  <style>
+    :root { --mist: #f2f5f7; --white: #ffffff; --steel: #1d4e6b; --emerald: #1b7a5c; --ink: #17222b; --muted: #4b5c69; --border: #cbd6df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--mist); color: var(--ink); font-family: Verdana, Geneva, sans-serif; font-size: 14.5px; line-height: 1.68; }
+    header.sec-bar { background: var(--white); border-bottom: 3px solid var(--steel); padding: 1.15rem 1.25rem; }
+    .sec-bar-wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .sec-brand { font-family: "Segoe UI", Tahoma, sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--steel); text-decoration: none; }
+    .back-link { font-size: 0.84rem; color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .sec-layout { max-width: 1020px; margin: 1.8rem auto 2.5rem; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(220px, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 800px) { .sec-layout { grid-template-columns: 1fr; } }
+    main.guide-column { background: var(--white); border: 1px solid var(--border); padding: 1.85rem 2rem; }
+    h1, h2 { font-family: "Segoe UI", Tahoma, sans-serif; color: var(--steel); }
+    h1 { margin: 0 0 0.85rem; font-size: 1.75rem; line-height: 1.24; }
+    h2 { margin: 1.85rem 0 0.65rem; font-size: 1.2rem; }
+    table.hygiene-grid { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.4rem; font-size: 0.86rem; }
+    table.hygiene-grid th, table.hygiene-grid td { border: 1px solid var(--border); padding: 0.58rem 0.65rem; text-align: left; vertical-align: top; }
+    table.hygiene-grid th { background: #edf3f7; color: var(--steel); }
+    aside.reference-rail { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--emerald); padding: 1.25rem; font-size: 0.85rem; }
+    aside.reference-rail h2 { margin-top: 0; font-size: 1rem; color: var(--emerald); }
+    aside.reference-rail ul { padding-left: 1.05rem; margin: 0.6rem 0 1.1rem; color: var(--muted); }
+    aside.reference-rail li { margin-bottom: 0.45rem; }
+    .author-panel { margin-top: 1.8rem; padding: 1rem 1.15rem; background: #f5f9fb; border-left: 4px solid var(--emerald); font-size: 0.86rem; color: var(--muted); }
+    footer.guide-tail { max-width: 1020px; margin: 0 auto 2.5rem; padding: 0 1.25rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+    a { color: var(--steel); font-weight: 700; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Browser Session Hygiene and Transparent Introductory Round Disclosures",
+    "description": "Melbourne web UX and browser hygiene review covering secure session cookies, clean state persistence, and accessible introductory game-round disclosures.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "name": "Claire Bennett",
+      "jobTitle": "Consumer Fintech and Interactive Web UX Analyst",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="sec-bar">
+    <div class="sec-bar-wrap">
+      <a class="sec-brand" href="/">Australian Web Hygiene &amp; Accessibility Notes</a>
+      <a class="back-link" href="/">Back to home guide</a>
+    </div>
+  </header>
+  <div class="sec-layout">
+    <main class="guide-column">
+      <h1>Browser Session Hygiene and Transparent Introductory Round Disclosures</h1>
+      <p>Modern interactive web platforms ask browsers to juggle two sensitive responsibilities simultaneously: keeping authenticated sessions safe across mobile tab switches, and presenting introductory round conditions with complete clarity before a user ever interacts with an account feature. When session cookies are misconfigured or rule summaries disappear inside nested pop-ups, ordinary visitors experience both technical fragility and disclosure ambiguity.</p>
+      <h2>1. Keeping Session Cookies Strict Without Breaking Mobile Flows</h2>
+      <p>Core HTTP state practices documented in the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies" rel="noopener noreferrer">MDN HTTP Cookies reference</a> outline the three attributes every modern consumer platform should enforce on authentication tokens: <code>HttpOnly</code> to keep tokens unreadable by client scripts, <code>Secure</code> to restrict transport strictly to HTTPS, and an appropriate <code>SameSite</code> policy so cross-site requests cannot quietly trigger account state changes.</p>
+      <p>Equally important on Australian smartphones is graceful timeout recovery. When an inactive tab reawakens after thirty minutes, showing a clear status bar explaining that the session expired and offering a clean sign-in button prevents silent API errors and confusing blank screens.</p>
+      <h2>2. Pairing Clean Browser Architecture With Readable Disclosures</h2>
+      <p>Accessibility guidance published by the <a href="https://www.w3.org/WAI/" rel="noopener noreferrer">W3C Web Accessibility Initiative</a> stresses that critical rules, eligibility thresholds, and expiration windows belong in plain, zoomable HTML rather than inside transient overlays or unlabelled icons. Comparing how consumer web portals lay out introductory round documentation highlights three clear hygiene markers:</p>
+      <table class="hygiene-grid">
+        <thead>
+          <tr>
+            <th>Hygiene Area</th>
+            <th>Fragile Implementation</th>
+            <th>Transparent Best Practice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Session Cookies</td>
+            <td>Long-lived tokens stored in client localStorage</td>
+            <td>Short-lived HttpOnly, Secure, SameSite cookies with clean rotation</td>
+          </tr>
+          <tr>
+            <td>Introductory Rules</td>
+            <td>Key caps hidden inside non-indexable modal pop-ups</td>
+            <td>Static HTML summary table stating eligible titles, caps, and expiry</td>
+          </tr>
+          <tr>
+            <td>Operator Identity</td>
+            <td>Unattributed logo footer without corporate details</td>
+            <td>Plain-text legal entity, registration reference, and licence ID</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Looking at concrete documentation layouts helps ground these principles. A useful reference point, the structured rule summary on <a href="https://yokikanaspins.com/">Yokikana free spins</a>, illustrates how introductory round parameters, eligible game references, and expiry timelines can sit in readable static HTML alongside explicit operator attribution. Corporate operations there are attributed to Aokiri Interactive Philippines, Inc., which publishes PAGCOR eCasino licence reference 26-0847 and Philippine SEC number 2026090084271-09 from its Makati City corporate base.</p>
+      <h2>3. Practical Pre-Release Hygiene Checks</h2>
+      <p>Before releasing any browser platform update, inspect response headers in DevTools to verify strict cookie flags, test mobile tab restoration after background suspension, and confirm that every introductory condition table reads cleanly at 200 percent text zoom without clipping AUD limits or time-zone dates. Consistent session security and calm, readable disclosures build practical reliability from the very first page load.</p>
+      <p>Teams should also check how third-party support widgets or analytics tags interact with authentication cookies and introductory rule panels. Keeping third-party scripts isolated from sensitive account paths prevents unintended token leakage and stops pop-up chat launchers from covering essential condition tables on compact Australian smartphone screens.</p>
+      <section class="author-panel">
+        <strong>18+ Informational Notice:</strong> Written by <strong>Claire Bennett</strong> in Melbourne, Australia strictly as a browser security and UX disclosure analysis. Published strictly as a consumer-UX reference without commercial endorsement. Free, anonymous help across Australia is available 24/7 via 1800 858 858. Return to the <a href="/">home page</a>.
+      </section>
+    </main>
+    <aside class="reference-rail">
+      <h2>Session Checklist</h2>
+      <ul>
+        <li>Enforce HttpOnly, Secure, and SameSite on auth cookies.</li>
+        <li>Never store session tokens in plain localStorage.</li>
+        <li>Keep rule summaries in static, zoomable HTML.</li>
+      </ul>
+      <h2>Disclosure Rule</h2>
+      <p style="margin:0;color:#4b5c69;">State exact expiry dates in local AEST/AEDT time, eligible title scope, and operator registration details in plain text on the primary page.</p>
+    </aside>
+  </div>
+  <footer class="guide-tail">
+    <span>Claire Bennett | Melbourne, Australia</span>
+    <span><a href="/">Home</a> | 2026-12-17</span>
+  </footer>
+</body>
+</html>
