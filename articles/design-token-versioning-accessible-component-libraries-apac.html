@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Token Versioning, Contrast Governance and Accessible Component Contracts in Multi-Brand Web Apps | Claire Bennett</title>
+  <meta name="description" content="Melbourne design-systems engineering guide covering three-tier CSS custom property tokens, automated WCAG 2.2 AA contrast governance, and non-breaking component upgrades.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Claire Bennett">
+  <link rel="canonical" href="https://claireb-apps62.onrender.com/articles/design-token-versioning-accessible-component-libraries-apac.html">
+  <style>
+    :root { --mist: #f2f5f7; --white: #ffffff; --steel: #1d4e6b; --emerald: #1b7a5c; --ink: #17222b; --muted: #4b5c69; --border: #cbd6df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--mist); color: var(--ink); font-family: Verdana, Geneva, sans-serif; font-size: 14.5px; line-height: 1.68; }
+    header.sec-bar { background: var(--white); border-bottom: 3px solid var(--steel); padding: 1.15rem 1.25rem; }
+    .sec-bar-wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .sec-brand { font-family: "Segoe UI", Tahoma, sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--steel); text-decoration: none; }
+    .back-link { font-size: 0.84rem; color: var(--emerald); text-decoration: none; font-weight: 700; }
+    .sec-layout { max-width: 1020px; margin: 1.8rem auto 2.5rem; padding: 0 1.25rem; display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(220px, 1fr); gap: 1.6rem; align-items: start; }
+    @media (max-width: 800px) { .sec-layout { grid-template-columns: 1fr; } }
+    main.guide-column { background: var(--white); border: 1px solid var(--border); padding: 1.85rem 2rem; }
+    h1, h2 { font-family: "Segoe UI", Tahoma, sans-serif; color: var(--steel); }
+    h1 { margin: 0 0 0.85rem; font-size: 1.75rem; line-height: 1.24; }
+    h2 { margin: 1.85rem 0 0.65rem; font-size: 1.2rem; }
+    table.hygiene-grid { width: 100%; border-collapse: collapse; margin: 1.1rem 0 1.4rem; font-size: 0.86rem; }
+    table.hygiene-grid th, table.hygiene-grid td { border: 1px solid var(--border); padding: 0.58rem 0.65rem; text-align: left; vertical-align: top; }
+    table.hygiene-grid th { background: #edf3f7; color: var(--steel); }
+    aside.reference-rail { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--emerald); padding: 1.25rem; font-size: 0.85rem; }
+    aside.reference-rail h2 { margin-top: 0; font-size: 1rem; color: var(--emerald); }
+    aside.reference-rail ul { padding-left: 1.05rem; margin: 0.6rem 0 1.1rem; color: var(--muted); }
+    aside.reference-rail li { margin-bottom: 0.45rem; }
+    .author-panel { margin-top: 1.8rem; padding: 1rem 1.15rem; background: #f5f9fb; border-left: 4px solid var(--emerald); font-size: 0.86rem; color: var(--muted); }
+    footer.guide-tail { max-width: 1020px; margin: 0 auto 2.5rem; padding: 0 1.25rem; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+    a { color: var(--steel); font-weight: 700; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Design Token Versioning, Contrast Governance and Accessible Component Contracts in Multi-Brand Web Apps",
+    "description": "Melbourne design-systems engineering guide covering three-tier CSS custom property tokens, automated WCAG 2.2 AA contrast governance, and non-breaking component upgrades.",
+    "inLanguage": "en-AU",
+    "datePublished": "2026-12-27",
+    "dateModified": "2026-12-27",
+    "author": {
+      "@type": "Person",
+      "name": "Claire Bennett",
+      "jobTitle": "Consumer Fintech and Digital Product Operations Analyst",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Melbourne, Australia"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="sec-bar">
+    <div class="sec-bar-wrap">
+      <a class="sec-brand" href="/">Australian Web Hygiene &amp; Design Systems Notes</a>
+      <a class="back-link" href="/">Back to home guide</a>
+    </div>
+  </header>
+  <div class="sec-layout">
+    <main class="guide-column">
+      <h1>Design Token Versioning, Contrast Governance and Accessible Component Contracts in Multi-Brand Web Apps</h1>
+      <p>Multi-brand product organisations across Melbourne, Sydney, and Singapore rarely struggle to build their first component library. They struggle eighteen months later, when one regional squad rebrands its primary accent colour, breaks text contrast across fourteen legacy forms, and forces three unrelated product teams to freeze deployments until stylesheets are manually untangled.</p>
+      <h2>1. Separating Primitive Palettes From Semantic Intent Tokens</h2>
+      <p>The fastest way to break a shared design system is letting application CSS reference raw palette variables such as <code>--blue-600</code> or <code>--slate-300</code> directly inside feature templates. When a brand refresh shifts the underlying hex value, every button, warning alert, and disabled border shifts unpredictably at once. Leveraging native cascade rules documented in the <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" rel="noopener noreferrer">MDN CSS Custom Properties guide</a> lets teams enforce a clean three-tier token hierarchy instead.</p>
+      <p>Tier one holds raw immutable primitives (colour scales, spacing increments, font families). Tier two maps primitives onto semantic roles such as <code>--surface-canvas</code>, <code>--text-primary</code>, <code>--border-subtle</code>, and <code>--action-bg</code>. Tier three scopes component-specific overrides only when genuinely necessary, such as <code>--button-primary-text</code>. Product squads consume tier-two semantic tokens exclusively, allowing brand themes or high-contrast modes to swap cleanly at the root selector without editing feature markup.</p>
+      <h2>2. Token Governance Matrix Across Multi-Squad Releases</h2>
+      <p>Pairing semantic tokens with accessibility gates defined in <a href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer">W3C WCAG 2.2</a> turns visual contrast from a subjective design review into an automated build check:</p>
+      <table class="hygiene-grid">
+        <thead>
+          <tr>
+            <th>Token Layer</th>
+            <th>Change Policy (SemVer)</th>
+            <th>Mandatory Automated Gate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Primitive Scale</td>
+            <td>Additive only in minor releases; remove only on major</td>
+            <td>Zero unused orphan primitives in compiled CSS output</td>
+          </tr>
+          <tr>
+            <td>Semantic Role Pairs</td>
+            <td>Foreground + background declared as explicit pairs</td>
+            <td>Automated contrast test &gt;= 4.5:1 body text, &gt;= 3:1 UI borders</td>
+          </tr>
+          <tr>
+            <td>Focus &amp; State Tokens</td>
+            <td>Locked across all themes; cannot inherit muted text</td>
+            <td>Verify 3:1 outline contrast against both light and dark cards</td>
+          </tr>
+          <tr>
+            <td>Component Contracts</td>
+            <td>Strict prop/slot stability with deprecation warnings</td>
+            <td>Keyboard Tab/Enter tests and 24x24 CSS px target floor</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>3. Shipping Non-Breaking Component Upgrades Across Squads</h2>
+      <p>Product teams abandon internal design systems whenever upgrading a minor version triggers a week of visual regressions. Treating CSS custom property names and HTML ARIA contracts as a strict public API solves that friction. Whenever a token must be renamed (for example migrating <code>--accent-link</code> to <code>--text-link-default</code>), keep the old custom property as a deprecated alias pointing to the new value for at least two release cycles while emitting a build-time lint warning.</p>
+      <p>Component slots deserve the same restraint. Rather than baking rigid wrapper divs around buttons or input fields, expose clean semantic HTML primitives so consuming teams never resort to <code>!important</code> overrides that silently defeat focus outlines or responsive grid reflow on 390-pixel handsets.</p>
+      <h2>4. Four Pre-Release Checks for Design System Maintainers</h2>
+      <p>Before tagging a new token package for regional APAC squads, run four deterministic checks in continuous integration. First, run a contrast matrix script against every declared foreground-background token pair across every brand theme to catch subtle 4.2:1 regressions before designers even open staging. Second, verify CSS payload size stays compact by purging unused legacy aliases on major releases only.</p>
+      <p>Third, render a single kitchen-sink reference page at 200 percent text zoom and under Windows Forced Colors mode to confirm borders, checkboxes, and focus indicators remain crisp when custom background colours are stripped. Fourth, publish a concise one-screen migration note listing exact token additions, deprecations, and visual diffs so busy feature teams can upgrade confidently in under ten minutes. Disciplined token contracts turn design systems into durable operational leverage rather than a recurring bottleneck.</p>
+      <section class="author-panel">
+        <strong>Author Note:</strong> Written by <strong>Claire Bennett</strong> in Melbourne, Australia as part of a technical series on design systems governance, CSS architecture, and accessible APAC product engineering. Return to the <a href="/">home page</a>.
+      </section>
+    </main>
+    <aside class="reference-rail">
+      <h2>Governance Targets</h2>
+      <ul>
+        <li>Consume semantic tier-2 tokens exclusively in feature CSS.</li>
+        <li>Enforce &gt;= 4.5:1 text contrast automatically in CI.</li>
+        <li>Maintain deprecated token aliases for two full cycles.</li>
+      </ul>
+      <h2>Contract Rule</h2>
+      <p style="margin:0;color:#4b5c69;">Pair every background token with an explicit foreground token so regional themes can never ship unreadable state combinations.</p>
+    </aside>
+  </div>
+  <footer class="guide-tail">
+    <span>Claire Bennett | Melbourne, Australia</span>
+    <span><a href="/">Home</a> | 2026-12-27</span>
+  </footer>
+</body>
+</html>
